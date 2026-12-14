@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout | Render Supply Co (Design preview)</title>
+    <link rel="stylesheet" href="css/styles.css?v=4245788901">
+    <style>
+        .checkout-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        @media (max-width: 768px) { .checkout-grid { grid-template-columns: 1fr; } }
+        .form-group { margin-bottom: 15px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #d9d2c7; border-radius: 4px; font-family: var(--font-sans); }
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13px; color: #374151; }
+        .order-box { background: #f3f0ec; padding: 20px; border-radius: 8px; position: sticky; top: 20px; }
+    </style>
+</head>
+<body>
+
+<!-- Header (Simplified for context) -->
+<div class="rsc-header" style="background:white;">
+    <div class="rsc-container rsc-header__main">
+        <a href="index.html"><img src="media/brand/rsc-logo.png" alt="Render Supply Co" width="190"></a>
+        <span style="margin-left: auto; font-weight: 600;">Checkout</span>
+    </div>
+</div>
+
+<main class="rsc-container" style="padding-top: 30px; padding-bottom: 50px;">
+    
+    <!-- Sandbox Notice -->
+    <div class="rsc-sandbox-notice" role="note" style="background:#06274E;color:#F3F0EC;font-size:11px;padding:8px 12px;border-radius:4px;margin-bottom:20px; text-align:center;">
+        Sandbox — Test orders only. No payment is taken and nothing is delivered.
+    </div>
+
+    <h1 class="rsc-h2">Checkout</h1>
+
+    <!-- Checkout Form -->
+    <form id="checkoutForm" onsubmit="placeOrder(event)">
+        <div class="checkout-grid">
+            
+            <!-- Left Column: Details -->
+            <div>
+                <!-- Shipping Section -->
+                <div style="margin-bottom: 30px;">
+                    <h2 class="rsc-h2" style="font-size: 18px; border-bottom: 2px solid #d9d2c7; padding-bottom: 5px; margin-bottom: 15px;">Shipping Details</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" required></div>
+                        <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" required></div>
+                    </div>
+
+                    <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" required placeholder="example@trade.com"></div>
+                    
+                    <div class="form-group"><label for="address">Street Address</label><input type="text" id="address" required></div>
+                    
+                    <div class="form-row">
+                        <div class="form-group"><label for="city">Suburb / City</label><input type="text" id="city" required></div>
+                        <div class="form-group"><label for="postcode">Postcode</label><input type="text" id="postcode" required maxlength="4"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group"><label for="state">State</label>
+                            <select id="state"><option value="NSW">NSW</option><option value="VIC">VIC</option><option value="QLD">QLD</option></select>
+                        </div>
+                        <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Order Notes (Optional)</label>
+                        <textarea id="notes" style="width:100%; height:80px; padding:10px; border:1px solid #d9d2c7; border-radius:4px;" placeholder="Delivery instructions or trade account number..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div>
+                    <h2 class="rsc-h2" style="font-size: 18px; border-bottom: 2px solid #d9d2c7; padding-bottom: 5px; margin-bottom: 15px;">Payment Method</h2>
+                    
+                    <label><input type="radio" name="payment" value="card" checked style="width:auto; margin-right:8px;"> Credit / Debit Card (Stripe)</label>
+                    <label><input type="radio" name="payment" value="account" style="width:auto; margin-right:8px; display:block; margin-top:8px;"> Trade Account (NET30)</label>
+                    
+                    <!-- Mockup Card Fields -->
+                    <div id="card-fields" style="margin-top:15px; padding:15px; background:#f9fafb; border-radius:6px; border:1px solid #e5e7eb;">
+                        <div class="form-group"><label for="cc-num">Card Number</label><input type="text" placeholder="0000 0000 0000 0000"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="cc-exp">Expiry</label><input type="text" placeholder="MM/YY"></div>
+                            <div class="form-group"><label for="cc-cvc">CVC</label><input type="text" placeholder="123"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="order-box">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 15px;">Order Summary</h3>
+                
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px;">
+                    <span>75 mm EPS Foam Cladding (x1)</span><span>$54.90</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-size:13px;">
+                    <span>Acrylic Texture Coat (x1)</span><span>$119.00</span>
+                </div>
+
+                <div style="border-top:1px solid #e6e0d7; padding-top:10px; margin-bottom:20px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:14px;"><span>Subtotal</span><span>$173.90</span></div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:14px;"><span>GST (10%)</span><span>$15.80</span></div>
+                    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px; padding-top:5px; border-top:1px solid #e6e0d7;"><span>Total (AUD)</span><span>$189.70</span></div>
+                </div>
+
+                <!-- Place Order Button -->
+                <button type="submit" class="rsc-btn rsc-btn--primary" style="width:100%; padding: 12px; font-size:16px;">Place Test Order</button>
+                
+                <p style="font-size:11px; color:#5a6472; text-align:center; margin-top:10px;"><svg width="10" height="10" viewBox="0 0 24 24" fill="#1e6b3a"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Secure Sandbox Environment</p>
+            </div>
+
+        </div>
+    </form>
+</main>
+
+<script>
+    function placeOrder(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button');
+        const originalText = btn.innerText;
+        
+        // Simulate processing
+        btn.innerText = "Processing...";
+        btn.style.opacity = "0.7";
+        
+        setTimeout(() => {
+            window.location.href = "order-success.html";
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
