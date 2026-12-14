@@ -5,6 +5,11 @@ import { esc, money } from './lib.js?v=4245788901';
 
 export const NOTICE = '<strong style="font-weight:700">Sandbox — test orders only.</strong> Design preview with demo prices and stock. No payment is taken and nothing is delivered.';
 
+// Render feature icon strip for product pages
+export function renderFeatureStrip(features) {
+  return `<section class="rsc-feature-strip" aria-label="Product features">\n    ${features.map((f) => `\n      <div class="rsc-feature-chip">\n        <div class="rsc-feature-chip__media">\n          <img src="${esc(f.image)}" alt="${esc(f.label)}" width="42" height="42" loading="lazy">\n        </div>\n        <div class="rsc-feature-chip__text">\n          <p class="rsc-feature-chip__label">${esc(f.label)}</p>\n          <p class="rsc-feature-chip__desc">${esc(f.desc)}</p>\n        </div>\n      </div>`).join('')}\n  </section>`;
+}
+
 const badge = (p) => `<span class="${esc(p.availability.class)}" data-availability="${esc(p.availability.code)}">${esc(p.availability.label)}</span>`;
 
 export function productCard(p) {
@@ -95,6 +100,7 @@ export function productPage(p) {
         </div>
       </div>
       ${facts ? `<dl class="rsc-chips" aria-label="Size and pack">${facts}</dl>` : ''}
+      ${p.features ? renderFeatureStrip(p.features) : ''}
       <div class="rsc-buybox">
         <div class="rsc-price-line rsc-price-line--lg" role="group" aria-label="Price">
           <span class="rsc-price-line__amount price">${money(p.price)}</span>
