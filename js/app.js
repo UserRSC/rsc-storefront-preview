@@ -114,7 +114,7 @@ async function renderCartPage() {
   const all = await products();
   const lines = readCart(all);
   if (!lines.length) {
-    root.innerHTML = '<p class="rsc-empty">Your cart is empty. <a class="rsc-link" href="eps-cladding.html">Browse EPS Cladding</a></p>';
+    root.innerHTML = '<p class="rsc-empty">Your cart is empty. Add a product to check out. <a class="rsc-link" href="eps-cladding.html">Browse EPS Cladding</a></p>';
     return;
   }
   const subtotal = lines.reduce((s, l) => s + l.qty * all.find((p) => p.sku === l.sku).price, 0);
@@ -124,7 +124,7 @@ async function renderCartPage() {
       </div>
       <aside class="rsc-cart__summary"><h2 class="rsc-pdp__section" style="margin:0 0 .75rem;font:700 1.25rem/1.2 var(--font-heading);color:var(--color-rsc-navy)">Summary</h2>
         ${cartTotals(subtotal)}
-        <p class="rsc-buybox__note"><a href="checkout.html">Proceed to checkout preview</a></p>
+        <a href="checkout.html" class="rsc-btn rsc-btn--primary">Proceed to checkout</a>
         <a href="#" id="clear-cart-btn" data-clear-cart style="color: #b91c1c; font-size: 13px; text-decoration: underline; margin-top: 10px; display: inline-block; cursor: pointer;">Clear Shopping Cart</a>
       </aside></div>`;
 }
@@ -138,6 +138,7 @@ async function renderCheckoutSummary() {
   const all = await products();
   const lines = readCart(all).map(({sku, qty}) => ({p: all.find(p => p.sku === sku), qty})).filter(l => l.p && Number.isSafeInteger(l.qty) && l.qty > 0);
   list.innerHTML = lines.length ? lines.map(({p, qty}) => `<p>${esc(p.name)} × ${qty} — ${money(p.price * qty)}</p>`).join('') : '<p>Your cart is empty.</p>';
+  box.querySelector('[data-place-order]').disabled = !lines.length;
   totals.innerHTML = lines.length ? cartTotals(lines.reduce((sum, {p, qty}) => sum + p.price * qty, 0)) : '';
 }
 
