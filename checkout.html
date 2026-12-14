@@ -89,27 +89,11 @@
                 </div>
             </div>
 
-            <!-- Right Column: Order Summary -->
-            <div class="order-box">
+            <!-- Right Column: Dynamic Order Summary -->
+            <div class="order-box" data-checkout-summary>
                 <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 15px;">Order Summary</h3>
-                
-                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px;">
-                    <span>75 mm EPS Foam Cladding (x1)</span><span>$54.90</span>
-                </div>
-                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-size:13px;">
-                    <span>Acrylic Texture Coat (x1)</span><span>$119.00</span>
-                </div>
-
-                <div style="border-top:1px solid #e6e0d7; padding-top:10px; margin-bottom:20px;">
-                    <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:14px;"><span>Subtotal</span><span>$173.90</span></div>
-                    <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:14px;"><span>GST (10%)</span><span>$15.80</span></div>
-                    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px; padding-top:5px; border-top:1px solid #e6e0d7;"><span>Total (AUD)</span><span>$189.70</span></div>
-                </div>
-
-                <!-- Place Order Button -->
-                <button type="submit" class="rsc-btn rsc-btn--primary" style="width:100%; padding: 12px; font-size:16px;">Place Test Order</button>
-                
-                <p style="font-size:11px; color:#5a6472; text-align:center; margin-top:10px;"><svg width="10" height="10" viewBox="0 0 24 24" fill="#1e6b3a"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Secure Sandbox Environment</p>
+                <div id="checkout-items" data-checkout-list></div>
+                <div id="checkout-totals" class="rsc-dynamic-totals"></div>
             </div>
 
         </div>

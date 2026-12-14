@@ -115,6 +115,31 @@ async function renderCartPage() {
       </aside></div>`;
 }
 
+
+/** Render order summary specifically for checkout grid */
+function renderCheckoutSummary(cart) {
+    const listEl = document.querySelector('[data-checkout-list]');
+    const totalsEl = document.querySelector('[data-checkout-totals]');
+    if (!listEl || !totalsEl || cart.length === 0) return;
+
+    // Render Items
+    listEl.innerHTML = cart.map(item => cartLine(item)).join('');
+
+    // Render Totals (Subtotal, GST, Total)
+    const subtotal = cart.reduce((sum, i) => sum + (parseFloat(i.price.replace('$','')) * i.qty), 0);
+    const gst = subtotal * 0.1;
+    const total = subtotal + gst;
+
+    totalsEl.innerHTML = `
+        <div style="border-top:1px solid #e6e0d7; padding-top:10px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:14px;"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:14px;"><span>GST (10%)</span><span>$${gst.toFixed(2)}</span></div>
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px; padding-top:5px; border-top:1px solid #e6e0d7;"><span>Total (AUD)</span><span>$${total.toFixed(2)}</span></div>
+        </div>
+    `;
+}
+
+
 document.addEventListener('click', (e) => {
   const clearBtn = e.target.closest('[data-clear-cart]');
   if (clearBtn) {
