@@ -165,6 +165,25 @@ document.addEventListener('click', async (e) => {
   if (remove) { writeCart(readCart(await products()).filter((l) => l.sku !== remove.dataset.remove)); renderCartPage(); }
 });
 
+// Only a validated checkout submission completes a demo order. Merely visiting
+// or reloading the confirmation page must never change an existing basket.
+const checkoutForm = document.querySelector('#checkoutForm');
+checkoutForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = checkoutForm.querySelector('[data-place-order]');
+  if (button.disabled || !checkoutForm.reportValidity()) return;
+  button.disabled = true;
+  try {
+    const all = await products();
+    if (!readCart(all).length) { await renderCheckoutSummary(); return; }
+    localStorage.removeItem(CART_KEY);
+    location.assign('order-success.html');
+  } catch {
+    button.disabled = false;
+    checkoutForm.querySelector('[data-order-error]').textContent = 'Unable to complete this demo order. Please try again.';
+  }
+});
+
 function syncCart() { renderCount(); renderCartPage(); renderCheckoutSummary(); }
 window.addEventListener('storage', e => { if (!e.key || e.key === CART_KEY) syncCart(); });
 window.addEventListener('pageshow', e => { if (e.persisted) syncCart(); });
