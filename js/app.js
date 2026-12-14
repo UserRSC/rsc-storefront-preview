@@ -1,7 +1,7 @@
 // Storefront preview behaviour: demo cart (localStorage), add to cart, quantity stepper,
 // mobile menu drawer, SKU search and the cart page. No data leaves the browser.
 import { normaliseSku, esc, money } from './lib.js?v=4245788901';
-import { productGrid, skuMatch, cartLine, cartTotals } from './templates.js?v=4245788901';
+import { productGrid, skuMatch, cartLine, cartTotals } from './templates.js?v=1797246092';
 
 const CART_KEY = 'rsc-preview-cart';
 let catalogue;
