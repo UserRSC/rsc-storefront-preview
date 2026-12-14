@@ -111,10 +111,19 @@ async function renderCartPage() {
       <aside class="rsc-cart__summary"><h2 class="rsc-pdp__section" style="margin:0 0 .75rem;font:700 1.25rem/1.2 var(--font-heading);color:var(--color-rsc-navy)">Summary</h2>
         ${cartTotals(subtotal)}
         <p class="rsc-buybox__note">Checkout is not part of this design preview. Use the Magento sandbox to place a test order.</p>
+        <a href="#" id="clear-cart-btn" data-clear-cart style="color: #b91c1c; font-size: 13px; text-decoration: underline; margin-top: 10px; display: inline-block; cursor: pointer;">Clear Shopping Cart</a>
       </aside></div>`;
 }
 
 document.addEventListener('click', (e) => {
+  const clearBtn = e.target.closest('[data-clear-cart]');
+  if (clearBtn) {
+    localStorage.removeItem(CART_KEY);
+    renderCartPage();
+    renderCount();
+    return;
+  }
+
   if (e.target.closest('[data-update-cart]')) {
     const lines = readCart();
     document.querySelectorAll('[data-role="cart-item-qty"]').forEach((input) => {
