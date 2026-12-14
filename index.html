@@ -71,7 +71,8 @@
             <button type="submit" class="rsc-search__button" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="rsc-search__button-label">Search</span></button>
           </form>
         </search>
-        <p class="rsc-search__hint">Know the SKU? Type it exactly to jump straight to the product.</p>
+        <!-- V2: Explicit SKU Search Helper -->
+        <div class="rsc-search__helper" aria-hidden="true"><span style="color:#5a6472; font-family: ui-monospace, monospace; font-size: 13px;">SKU</span> <span style="font-weight:600; color:#06274e;">FOAM75MM 24M</span></div>
       </div>
     </div>
     <div class="rsc-header__actions">
@@ -125,7 +126,7 @@
       <img src="media/products/foam75mm-24m.png" alt="75 mm EPS Foam Cladding, 2.4 × 1.2 m" width="500" height="500" loading="lazy">
     </a>
     <div class="rsc-card__body">
-      <div class="rsc-card__meta"><span class="rsc-card__sku">SKU FOAM75MM 24M</span><span class="rsc-badge rsc-badge--stock" data-availability="in-stock">In stock</span></div>
+      <div class="rsc-card__meta"><span class="rsc-card__sku">SKU FOAM75MM 24M</span><span class="rsc-badge rsc-badge--best" style="background:#1e6b3a;color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;margin-right:8px;">Best Seller</span><span class="rsc-badge rsc-badge--stock" data-availability="in-stock">In stock</span></div>
       <a class="rsc-card__name" href="75-mm-eps-foam-cladding-2-4-x-1-2-m.html">75 mm EPS Foam Cladding, 2.4 × 1.2 m</a>
       <div class="rsc-chips"><span class="rsc-chip">2400 × 1200 mm</span><span class="rsc-chip">75 mm</span></div>
       <div class="rsc-card__price">
@@ -317,9 +318,15 @@
       <li>Sandbox delivery and test payment only</li>
     </ul>
   </div>
-</div>
-</div>
-  <div class="rsc-footer__bottom"><div class="rsc-container"><small class="copyright">© Render Supply Co. Design preview with demo prices, stock and sample content only.</small></div></div>
-</div>
+  <div class="rsc-footer__social">
+      <a href="#" aria-label="Facebook" style="color:#06274e;text-decoration:none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.93 3.78-3.93 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7A10 10 0 0 0 22 12.06c0-5.53-4.5-10.02-10-10.02z"/></svg></a>
+      <a href="#" aria-label="LinkedIn" style="color:#06274e;text-decoration:none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+      <a href="https://store.rendersupplyco.com.au/customer/account/create/" aria-label="Create Account" style="color:#b91c1c;text-decoration:none;font-weight:600;margin-left:10px;">Sign In</a>
+    </div>
+  </div> <!-- Close rsc-footer-grid -->
+  </div> <!-- Close rsc-container -->
+</div> <!-- Close rsc-footer -->
+<div class="rsc-footer__bottom"><div class="rsc-container"><small class="copyright">© Render Supply Co. Design preview with demo prices, stock and sample content only.</small></div></div>
+</div> <!-- Close main footer wrapper (if any) -->
 </body>
 </html>
