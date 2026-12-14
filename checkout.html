@@ -14,7 +14,7 @@
         label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13px; color: #374151; }
         .order-box { background: #f3f0ec; padding: 20px; border-radius: 8px; position: sticky; top: 20px; }
     </style>
-    <script type="module" src="js/app.js?v=cart-sync-2"></script>
+    <script type="module" src="js/app.js?v=checkout-controls-3"></script>
 </head>
 <body>
 
@@ -76,17 +76,7 @@
                 <div>
                     <h2 class="rsc-h2" style="font-size: 18px; border-bottom: 2px solid #d9d2c7; padding-bottom: 5px; margin-bottom: 15px;">Payment Method</h2>
                     
-                    <label><input type="radio" name="payment" value="card" checked style="width:auto; margin-right:8px;"> Credit / Debit Card (Stripe)</label>
-                    <label><input type="radio" name="payment" value="account" style="width:auto; margin-right:8px; display:block; margin-top:8px;"> Trade Account (NET30)</label>
-                    
-                    <!-- Mockup Card Fields -->
-                    <div id="card-fields" style="margin-top:15px; padding:15px; background:#f9fafb; border-radius:6px; border:1px solid #e5e7eb;">
-                        <div class="form-group"><label for="cc-num">Card Number</label><input type="text" placeholder="0000 0000 0000 0000"></div>
-                        <div class="form-row">
-                            <div class="form-group"><label for="cc-exp">Expiry</label><input type="text" placeholder="MM/YY"></div>
-                            <div class="form-group"><label for="cc-cvc">CVC</label><input type="text" placeholder="123"></div>
-                        </div>
-                    </div>
+                    <p>Demo payment only. Use fictional shipping details; no card details are needed.</p>
                 </div>
             </div>
 
@@ -95,6 +85,7 @@
                 <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 15px;">Order Summary</h3>
                 <div id="checkout-items" data-checkout-list></div>
                 <div data-checkout-totals id="checkout-totals" class="rsc-dynamic-totals"></div>
+                <button type="submit" data-place-order disabled class="rsc-btn rsc-btn--primary">Place test order</button>
             </div>
 
         </div>
@@ -105,7 +96,8 @@
     function placeOrder(e) {
         e.preventDefault();
         const btn = e.target.querySelector('button');
-        const originalText = btn.innerText;
+        if (btn.disabled) return;
+        btn.disabled = true;
         
         // Simulate processing
         btn.innerText = "Processing...";
