@@ -4,14 +4,28 @@ import { normaliseSku, esc, money } from './lib.js?v=4245788901';
 import { productGrid, skuMatch, cartLine, cartTotals } from './templates.js?v=4245788901';
 
 const CART_KEY = 'rsc-preview-cart';
-const readCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
-const writeCart = (lines) => { try { localStorage.setItem(CART_KEY, JSON.stringify(lines)); } catch { /* private mode */ } renderCount(); };
 let catalogue;
-const products = async () => (catalogue ??= await (await fetch('data/products.json')).json());
-
-function renderCount() {
-  const n = readCart().reduce((s, l) => s + l.qty, 0);
-  document.querySelectorAll('[data-testid="cart-count"]').forEach((el) => { el.textContent = n; el.hidden = n === 0; });
+const products = () => (catalogue ??= fetch('data/products.json').then(r => {
+  if (!r.ok) throw Error('Catalogue unavailable');
+  return r.json();
+}).catch(err => { catalogue = undefined; throw err; }));
+function readCart(all) {
+  let raw;
+  try { raw = JSON.parse(localStorage.getItem(CART_KEY)); } catch { return []; }
+  if (!Array.isArray(raw)) return [];
+  const lines = new Map();
+  for (const line of raw) {
+    if (!line || typeof line.sku !== 'string') continue;
+    const p = all.find(p => normaliseSku(p.sku) === normaliseSku(line.sku));
+    const qty = Number(line.qty);
+    if (p && Number.isSafeInteger(qty) && qty > 0) lines.set(p.sku, (lines.get(p.sku) || 0) + qty);
+  }
+  return [...lines].map(([sku, qty]) => ({sku, qty}));
+}
+const writeCart = lines => { try { localStorage.setItem(CART_KEY, JSON.stringify(lines)); } catch { /* private mode */ } renderCount(); };
+async function renderCount() {
+  const n = readCart(await products()).reduce((s, l) => s + l.qty, 0);
+  document.querySelectorAll('[data-testid="cart-count"]').forEach(el => { el.textContent = n; el.hidden = n === 0; });
 }
 
 // Centred confirmation card (same markup and classes as the Magento store's success message).
@@ -43,7 +57,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('[data-added-cl
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAdded(); });
 
 async function addToCart(sku, qty) {
-  const lines = readCart();
+  const lines = readCart(await products());
   const line = lines.find((l) => l.sku === sku);
   if (line) line.qty += qty; else lines.push({ sku, qty });
   writeCart(lines);
@@ -98,7 +112,7 @@ async function renderCartPage() {
   const root = document.querySelector('[data-cart]');
   if (!root) return;
   const all = await products();
-  const lines = readCart().filter((l) => all.some((p) => p.sku === l.sku));
+  const lines = readCart(all);
   if (!lines.length) {
     root.innerHTML = '<p class="rsc-empty">Your cart is empty. <a class="rsc-link" href="eps-cladding.html">Browse EPS Cladding</a></p>';
     return;
@@ -122,13 +136,13 @@ async function renderCheckoutSummary() {
   const list = box.querySelector('[data-checkout-list]');
   const totals = box.querySelector('[data-checkout-totals]');
   const all = await products();
-  const lines = readCart().map(({sku, qty}) => ({p: all.find(p => p.sku === sku), qty})).filter(l => l.p && Number.isSafeInteger(l.qty) && l.qty > 0);
+  const lines = readCart(all).map(({sku, qty}) => ({p: all.find(p => p.sku === sku), qty})).filter(l => l.p && Number.isSafeInteger(l.qty) && l.qty > 0);
   list.innerHTML = lines.length ? lines.map(({p, qty}) => `<p>${esc(p.name)} × ${qty} — ${money(p.price * qty)}</p>`).join('') : '<p>Your cart is empty.</p>';
   totals.innerHTML = lines.length ? cartTotals(lines.reduce((sum, {p, qty}) => sum + p.price * qty, 0)) : '';
 }
 
 
-document.addEventListener('click', (e) => {
+document.addEventListener('click', async (e) => {
   const clearBtn = e.target.closest('[data-clear-cart]');
   if (clearBtn) {
     localStorage.removeItem(CART_KEY);
@@ -138,7 +152,7 @@ document.addEventListener('click', (e) => {
   }
 
   if (e.target.closest('[data-update-cart]')) {
-    const lines = readCart();
+    const lines = readCart(await products());
     document.querySelectorAll('[data-role="cart-item-qty"]').forEach((input) => {
       const line = lines.find((l) => l.sku === input.dataset.sku);
       if (line) line.qty = Math.max(1, parseInt(input.value, 10) || 1);
@@ -147,10 +161,11 @@ document.addEventListener('click', (e) => {
     renderCartPage();
   }
   const remove = e.target.closest('[data-remove]');
-  if (remove) { writeCart(readCart().filter((l) => l.sku !== remove.dataset.remove)); renderCartPage(); }
+  if (remove) { writeCart(readCart(await products()).filter((l) => l.sku !== remove.dataset.remove)); renderCartPage(); }
 });
 
-renderCount();
+function syncCart() { renderCount(); renderCartPage(); renderCheckoutSummary(); }
+window.addEventListener('storage', e => { if (!e.key || e.key === CART_KEY) syncCart(); });
+window.addEventListener('pageshow', e => { if (e.persisted) syncCart(); });
+syncCart();
 renderSearch();
-renderCartPage();
-renderCheckoutSummary();
