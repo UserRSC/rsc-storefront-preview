@@ -15,7 +15,8 @@
       <dialog id="rsc-menu" class="rsc-drawer"><div class="rsc-drawer__head"><img src="media/brand/rsc-logo.png" alt="Render Supply Co" width="190"></div><nav><ul><li><a href="./">Home</a></li><li><a href="cart.html">Cart</a></li></ul></nav></dialog>
     </div>
     <div class="rsc-header__logo"><a href="./"><img src="media/brand/rsc-logo.png" alt="Render Supply Co" width="300"></a></div>
-    <div class="rsc-header__actions"><a href="cart.html" id="menu-cart-icon" class="rsc-icon-btn"><span class="rsc-cart-count">2</span></a></div>
+    <!-- Live Cart Count (Updated by JS) -->
+    <div class="rsc-header__actions"><a href="cart.html" id="menu-cart-icon" class="rsc-icon-btn" aria-label="View cart"><span class="rsc-cart-count" data-testid="cart-count" hidden>0</span></a></div>
   </div>
   <nav class="rsc-nav"><div class="rsc-container"><ul class="rsc-nav__list"><li><a href="eps-cladding.html">EPS Cladding</a></li><li><a href="render-texture.html">Render &amp; Texture</a></li></ul></div></nav>
 </div>
@@ -23,36 +24,13 @@
 <!-- Sandbox Notice -->
 <div class="rsc-sandbox-notice" role="note" style="background:#06274E;color:#F3F0EC;font:500 12px/1.4 Montserrat,Arial,sans-serif;text-align:center;padding:6px 12px;"><strong>Sandbox — test orders only.</strong> No payment is taken.</div>
 
+<!-- Live Cart Container (Replaces static HTML) -->
 <main id="maincontent" class="rsc-container" style="padding-top: 30px; padding-bottom: 50px;">
     <h1 class="rsc-h2">Your Cart</h1>
-    
-    <div class="checkout-grid">
-        <!-- Left: Items -->
-        <div class="cart-items" style="border:1px solid #e5e7eb; border-radius: 8px; padding: 20px;">
-            <div class="cart-item" style="display:flex; gap:15px; align-items:center; margin-bottom:15px; padding-bottom:15px; border-bottom:1px solid #e5e7eb;">
-                <img src="media/products/foam75mm-24m.png" alt="Item" width="60">
-                <div style="flex-grow:1;"><h3 style="font-size:16px; font-weight:600;">75 mm EPS Foam Cladding</h3><p style="color:#5a6472; font-size:12px;">SKU: FOAM75MM 24M</p></div>
-                <div style="font-weight:600;">$54.90 x 1</div>
-            </div>
-            <div class="cart-item" style="display:flex; gap:15px; align-items:center;">
-                <img src="media/products/rsc-tex-acr15.png" alt="Item" width="60">
-                <div style="flex-grow:1;"><h3 style="font-size:16px; font-weight:600;">Acrylic Texture Coat, Fine</h3><p style="color:#5a6472; font-size:12px;">SKU: RSC-TEX-ACR15</p></div>
-                <div style="font-weight:600;">$119.00 x 1</div>
-            </div>
-        </div>
-
-        <!-- Right: Summary & Checkout Button -->
-        <div class="cart-summary" style="border:1px solid #e5e7eb; border-radius: 8px; padding: 20px;">
-            <h3 class="rsc-h2">Order Summary</h3>
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Subtotal:</span> <span>$173.90</span></div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:20px; border-top:1px solid #e5e7eb; padding-top:10px;"><strong>Total (incl. GST):</strong> <strong>$173.90</strong></div>
-            <!-- PROCEED TO CHECKOUT LINK -->
-            <a href="checkout.html" class="rsc-btn rsc-btn--primary" style="width:100%; text-align:center;">Proceed to Checkout</a>
-        </div>
-    </div>
+    <div data-cart></div>
 </main>
 
-<!-- Footer (Simplified) -->
+<!-- Footer -->
 <div class="rsc-footer"><div class="rsc-container"><small>© Render Supply Co. Sandbox Preview.</small></div></div>
 
 <script src="js/app.js"></script>
