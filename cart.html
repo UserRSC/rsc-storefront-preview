@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shopping Cart | John's Hardware (Design preview)</title>
+    <link rel="stylesheet" href="css/styles.css?v=v20261214055036_ICONSTRIP">
+</head>
+<body>
+
+<!-- Header & Nav -->
+<div id="header" class="rsc-header">
+  <div class="rsc-container rsc-header__main">
+    <div class="rsc-header__menu"><button type="button" class="rsc-icon-btn" aria-label="Open menu" data-menu-open><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <dialog id="rsc-menu" class="rsc-drawer"><div class="rsc-drawer__head"><a href="./" class="rsc-brand-text">John's Hardware</a></div><nav><ul><li><a href="./">Home</a></li><li><a href="cart.html">Cart</a></li></ul></nav></dialog>
+    </div>
+    <div class="rsc-header__logo"><a href="./" class="rsc-brand-text">John's Hardware</a></div>
+    <!-- Live Cart Count (Updated by JS) -->
+    <div class="rsc-header__actions"><a href="cart.html" id="menu-cart-icon" class="rsc-icon-btn" aria-label="View cart"><span class="rsc-cart-count" data-testid="cart-count" hidden>0</span></a></div>
+  </div>
+  <nav class="rsc-nav"><div class="rsc-container"><ul class="rsc-nav__list"><li><a href="eps-cladding.html">EPS Cladding</a></li><li><a href="render-texture.html">Render &amp; Texture</a></li></ul></div></nav>
+</div>
+
+<!-- Sandbox Notice -->
+<div class="rsc-sandbox-notice" role="note" style="background:#06274E;color:#F3F0EC;font:500 12px/1.4 Montserrat,Arial,sans-serif;text-align:center;padding:6px 12px;"><strong>Sandbox — test orders only.</strong> No payment is taken.</div>
+
+<!-- Live Cart Container (Replaces static HTML) -->
+<main id="maincontent" class="rsc-container" style="padding-top: 30px; padding-bottom: 50px;">
+    <h1 class="rsc-h2">Your Cart</h1>
+    <div data-cart></div>
+</main>
+
+<!-- Footer -->
+<div class="rsc-footer"><div class="rsc-container"><small>© John's Hardware. Sandbox Preview.</small></div></div>
+
+<script type="module" src="js/app.js?v=v20261214055036_ICONSTRIP"></script>
+</body>
+</html>
